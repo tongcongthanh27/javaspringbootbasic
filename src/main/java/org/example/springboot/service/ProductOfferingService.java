@@ -12,4 +12,8 @@ public interface ProductOfferingService {
     List<ProductOfferings> getByName(String name);
 
     List<ProductOfferings> getByNameAndPrice(String name, Long price);
+
+    ProductOfferings createProducts(ProductOfferings productOfferings);
+
+    ProductOfferings updateProduct(ProductOfferings productOfferings, Long id);
 }

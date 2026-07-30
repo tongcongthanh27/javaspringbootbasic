@@ -40,5 +40,20 @@ public class ProductOfferingServiceImpl implements ProductOfferingService {
         return productOfferingRepo.findByNameAndPrice(name, price);
     }
 
+    @Override
+    public ProductOfferings createProducts(ProductOfferings productOfferings) {
+        return productOfferingRepo.save(productOfferings);
+    }
 
+    @Override
+    public ProductOfferings updateProduct(ProductOfferings productOfferings, Long id) {
+        ProductOfferings productOfferings1 = productOfferingRepo.findById(id).get();
+
+        productOfferings1.setColor(productOfferings.getColor());
+        productOfferings1.setName(productOfferings.getName());
+        productOfferings1.setPrice(productOfferings.getPrice());
+        productOfferings1.setStatus(productOfferings.getStatus());
+
+        return productOfferingRepo.save(productOfferings1);
+    }
 }

@@ -4,8 +4,7 @@ import org.example.springboot.entity.ProductOfferings;
 import org.example.springboot.service.ProductOfferingService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -25,16 +24,26 @@ public class ProductOfferingController {
         return ResponseEntity.ok(productOfferingService.getAll());
     }
 
-    @GetMapping("productsByName")
+    @GetMapping("/productsByName")
     public ResponseEntity<List<ProductOfferings>> getByName(String name){
         name = "Product_1";
         return ResponseEntity.ok(productOfferingService.getByName(name));
     }
 
-    @GetMapping("productsByNameAndPrice")
+    @GetMapping("/productsByNameAndPrice")
     public ResponseEntity<List<ProductOfferings>> getByNameAndPrice(String name, Long price){
         name = "Product_1";
         price = 1000L;
         return ResponseEntity.ok(productOfferingService.getByNameAndPrice(name, price));
+    }
+
+    @PostMapping("/createProduct")
+    public ResponseEntity<ProductOfferings> createProduct(@RequestBody ProductOfferings productOfferings){
+        return ResponseEntity.ok(productOfferingService.createProducts(productOfferings));
+    }
+
+    @PutMapping("/updateProduct/{id}")
+    public ResponseEntity<ProductOfferings> updateProduct(@RequestBody ProductOfferings productOfferings, @PathVariable Long id){
+        return ResponseEntity.ok(productOfferingService.updateProduct(productOfferings, id));
     }
 }
